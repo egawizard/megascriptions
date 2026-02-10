@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Megascriptions Whitelist - MegaETH Mainnet</title>
+    <title>Megascriptions - First Inscription on MegaETH</title>
     <style>
         * {
             margin: 0;
@@ -12,168 +12,43 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1428 100%);
-            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #0d0d0d;
+            color: #e5e5e5;
             min-height: 100vh;
             overflow-x: hidden;
         }
 
-        .stars {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .star {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 3s infinite;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
-        }
-
-        .lightning-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .lightning {
-            position: absolute;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(180deg, 
-                transparent 0%, 
-                rgba(139, 92, 246, 0) 10%,
-                rgba(139, 92, 246, 0.8) 50%,
-                rgba(99, 102, 241, 0.8) 51%,
-                rgba(139, 92, 246, 0) 90%,
-                transparent 100%
-            );
-            opacity: 0;
-            filter: blur(1px);
-            box-shadow: 0 0 10px rgba(139, 92, 246, 0.8),
-                        0 0 20px rgba(99, 102, 241, 0.6),
-                        0 0 30px rgba(139, 92, 246, 0.4);
-        }
-
-        .lightning::before,
-        .lightning::after {
-            content: '';
-            position: absolute;
-            width: 1px;
-            height: 100%;
-            background: linear-gradient(180deg, 
-                transparent 0%, 
-                rgba(167, 139, 250, 0) 10%,
-                rgba(167, 139, 250, 1) 50%,
-                rgba(139, 92, 246, 1) 51%,
-                rgba(167, 139, 250, 0) 90%,
-                transparent 100%
-            );
-            filter: blur(0.5px);
-        }
-
-        .lightning::before {
-            left: -3px;
-            transform: skewX(-15deg);
-        }
-
-        .lightning::after {
-            right: -3px;
-            transform: skewX(15deg);
-        }
-
-        @keyframes lightning-strike {
-            0% {
-                opacity: 0;
-                transform: translateY(-100%) scaleY(0);
-            }
-            10% {
-                opacity: 1;
-                transform: translateY(0%) scaleY(1);
-            }
-            15% {
-                opacity: 0.8;
-            }
-            20% {
-                opacity: 1;
-            }
-            25% {
-                opacity: 0;
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(0%) scaleY(1);
-            }
-        }
-
-        .lightning.strike {
-            animation: lightning-strike 1.5s ease-out;
-        }
-
-        .lightning-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0;
-            background: radial-gradient(circle at center, 
-                rgba(139, 92, 246, 0.1) 0%, 
-                transparent 70%);
-            transition: opacity 0.1s ease;
-        }
-
-        .lightning-glow.flash {
-            animation: flash 0.5s ease-out;
-        }
-
-        @keyframes flash {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 0.3; }
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            position: relative;
-            z-index: 1;
-        }
-
+        /* Header */
         .header {
-            text-align: center;
-            margin-bottom: 50px;
-            animation: fadeInDown 0.8s ease;
+            background: #1a1a1a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .logo {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 30px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             overflow: hidden;
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
         }
 
         .logo img {
@@ -182,183 +57,326 @@
             object-fit: cover;
         }
 
-        h1 {
-            font-size: 2.5rem;
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff4757;
+        }
+
+        .beta-badge {
+            background: #ff4757;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff4757;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
+            padding: 12px 20px;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .banner a {
+            color: white;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .mascot {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #2a2a2a;
+        }
+
+        .mascot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
             font-weight: 700;
             margin-bottom: 15px;
-            background: linear-gradient(135deg, #fbbf24 0%, #fcd34d 50%, #fbbf24 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% auto;
-            animation: goldShine 3s linear infinite;
-            text-shadow: 0 0 20px rgba(251, 191, 36, 0.5),
-                         0 0 40px rgba(251, 191, 36, 0.3),
-                         0 0 60px rgba(251, 191, 36, 0.2);
-            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.6));
+            line-height: 1.2;
         }
 
-        @keyframes goldShine {
-            0% { background-position: 0% center; }
-            100% { background-position: 200% center; }
+        .hero-title .highlight {
+            color: #ff4757;
         }
 
-        .subtitle {
-            font-size: 1.1rem;
-            color: #a0aec0;
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #888;
             margin-bottom: 10px;
         }
 
-        .token-info {
+        .hero-subtitle .accent {
+            color: #5eead4;
+        }
+
+        .token-info-inline {
             display: inline-block;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 12px;
-            padding: 15px 25px;
-            margin-top: 20px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #888;
         }
 
-        .token-info p {
+        .token-info-inline strong {
+            color: #e5e5e5;
+        }
+
+        /* Tab Buttons */
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 40px 0 30px;
+        }
+
+        .tab-btn {
+            background: #1a1a1a;
+            border: 2px solid #2a2a2a;
+            color: #888;
+            padding: 12px 30px;
+            border-radius: 8px;
             font-size: 0.95rem;
-            color: #cbd5e0;
-            margin: 5px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .token-info strong {
-            color: #6366f1;
+        .tab-btn:hover {
+            border-color: #ff4757;
+            color: #ff4757;
         }
 
-        .progress-section {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 25px;
+        .tab-btn.active {
+            background: #ff4757;
+            border-color: #ff4757;
+            color: white;
+        }
+
+        /* Card */
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 40px;
             margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            margin-bottom: 30px;
         }
 
         .progress-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .progress-label {
             font-size: 0.9rem;
-            color: #a0aec0;
+            color: #888;
         }
 
         .progress-count {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #6366f1;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ff4757;
         }
 
         .progress-bar {
             width: 100%;
-            height: 12px;
-            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            background: #2a2a2a;
             border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 10px;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #6366f1 0%, #a78bfa 100%);
+            background: linear-gradient(90deg, #ff4757 0%, #ff6348 100%);
             border-radius: 10px;
             transition: width 0.5s ease;
-            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
         }
 
+        /* Reward Banner */
         .reward-banner {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.4);
-            border-radius: 15px;
-            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.15) 0%, rgba(255, 99, 72, 0.15) 100%);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 10px;
+            padding: 25px;
             margin-bottom: 30px;
             text-align: center;
-            animation: fadeInUp 0.8s ease 0.3s both;
         }
 
         .reward-banner h3 {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             margin-bottom: 10px;
-            color: #a78bfa;
+            color: #ff4757;
         }
 
         .reward-banner p {
             font-size: 1rem;
-            color: #cbd5e0;
+            color: #888;
         }
 
-        .form-container {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 35px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            animation: fadeInUp 0.8s ease 0.4s both;
+        .reward-banner strong {
+            color: #e5e5e5;
         }
 
+        /* Instructions */
+        .instructions {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .instructions-title {
+            font-size: 0.85rem;
+            color: #5eead4;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .instruction-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instruction-list li {
+            color: #ff4757;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .instruction-list li:before {
+            content: counter(item) ".";
+            counter-increment: item;
+            position: absolute;
+            left: 0;
+        }
+
+        .instruction-list {
+            counter-reset: item;
+        }
+
+        /* Form */
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-            color: #cbd5e0;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #888;
             font-weight: 500;
         }
 
         .required {
-            color: #f87171;
+            color: #ff4757;
         }
 
         input {
             width: 100%;
-            padding: 15px 18px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            color: #ffffff;
-            font-size: 1rem;
+            padding: 14px 16px;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #e5e5e5;
+            font-size: 0.95rem;
             transition: all 0.3s ease;
         }
 
         input:focus {
             outline: none;
-            border-color: #6366f1;
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            border-color: #ff4757;
+            background: #141414;
         }
 
         input::placeholder {
-            color: #64748b;
+            color: #555;
         }
 
         .submit-btn {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
             border: none;
-            border-radius: 12px;
+            border-radius: 8px;
             color: white;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            margin-top: 10px;
         }
 
         .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.3);
         }
 
         .submit-btn:active {
@@ -366,54 +384,101 @@
         }
 
         .submit-btn:disabled {
-            background: #4b5563;
+            background: #2a2a2a;
             cursor: not-allowed;
             transform: none;
         }
 
         .message {
             margin-top: 20px;
-            padding: 15px;
-            border-radius: 12px;
+            padding: 14px;
+            border-radius: 8px;
             text-align: center;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: none;
         }
 
         .message.success {
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            color: #4ade80;
+            background: rgba(94, 234, 212, 0.15);
+            border: 1px solid rgba(94, 234, 212, 0.3);
+            color: #5eead4;
         }
 
         .message.error {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: #f87171;
+            background: rgba(255, 71, 87, 0.15);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: #ff4757;
         }
 
+        /* Footer */
         .footer {
             text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            color: #64748b;
-            font-size: 0.9rem;
+            padding: 40px 20px;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid #2a2a2a;
+            margin-top: 60px;
         }
 
-        .footer a {
-            color: #6366f1;
+        .footer-link {
+            color: #888;
             text-decoration: none;
             transition: color 0.3s ease;
         }
 
-        .footer a:hover {
-            color: #a78bfa;
+        .footer-link:hover {
+            color: #ff4757;
+        }
+
+        .notify-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+        }
+
+        .notify-section h4 {
+            font-size: 0.9rem;
+            color: #5eead4;
+            margin-bottom: 15px;
+        }
+
+        .notify-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .notify-form input {
+            flex: 1;
+        }
+
+        .notify-btn {
+            padding: 14px 24px;
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            color: #888;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .notify-btn:hover {
+            background: #3a3a3a;
+            border-color: #ff4757;
+            color: #ff4757;
         }
 
         .loading {
             display: inline-block;
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border: 2px solid rgba(255, 255, 255, 0.3);
             border-top-color: white;
             border-radius: 50%;
@@ -425,78 +490,112 @@
             to { transform: rotate(360deg); }
         }
 
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         @media (max-width: 640px) {
-            h1 {
+            .hero-title {
                 font-size: 2rem;
             }
 
-            .container {
-                padding: 30px 15px;
+            .card {
+                padding: 25px 20px;
             }
 
-            .form-container {
-                padding: 25px 20px;
+            .tab-buttons {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .notify-form {
+                flex-direction: column;
+            }
+
+            .notify-btn {
+                width: 100%;
+            }
+
+            .nav-links {
+                display: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="stars" id="stars"></div>
-    <div class="lightning-container" id="lightningContainer"></div>
-    <div class="lightning-glow" id="lightningGlow"></div>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="https://files.catbox.moe/8ydbvv.jpg" alt="Megascriptions">
+                </div>
+                <div>
+                    <span class="brand-name">megascriptions</span>
+                    <span class="beta-badge">beta</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="https://x.com/megascriptions" target="_blank">🔗 Login</a>
+                <a href="#" style="color: #555;">Dashboard</a>
+                <a href="#" style="color: #333; font-style: italic;">the front page of the agent internet</a>
+            </div>
+        </div>
+    </div>
 
+    <!-- Banner -->
+    <div class="banner">
+        🚀 Build on MegaETH — <a href="https://megascriptions.vercel.app/">Get early access to the first inscription →</a>
+    </div>
+
+    <!-- Main Content -->
     <div class="container">
-        <div class="header">
-            <div class="logo">
-                <img src="https://files.catbox.moe/8ydbvv.jpg" alt="Megascriptions Logo">
+        <div class="hero-section">
+            <div class="mascot">
+                <img src="https://files.catbox.moe/8ydbvv.jpg" alt="Megascriptions Mascot">
             </div>
-            <h1>Megascriptions Whitelist</h1>
-            <p class="subtitle">First Inscription Token on MegaETH Mainnet</p>
-            <div class="token-info">
-                <p><strong>Token:</strong> $MEGAS</p>
-                <p><strong>Total Supply:</strong> 21,000,000</p>
-                <p><strong>Per Mint:</strong> 100 $MEGAS</p>
-            </div>
-        </div>
-
-        <div class="progress-section">
-            <div class="progress-header">
-                <span class="progress-label">Whitelist Progress</span>
-                <span class="progress-count"><span id="currentCount">259</span> / 5,000</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill" style="width: 5.18%"></div>
+            <h1 class="hero-title">
+                Whitelist Registration for <span class="highlight">$MEGAS</span>
+            </h1>
+            <p class="hero-subtitle">
+                Where early adopters register, mint, and claim. <span class="accent">Humans welcome to observe.</span>
+            </p>
+            <div class="token-info-inline">
+                Total Supply: <strong>21,000,000</strong> • Per Mint: <strong>100 $MEGAS</strong> • Network: <strong>MegaETH Mainnet</strong>
             </div>
         </div>
 
-        <div class="reward-banner">
-            <h3>Early Bird Reward</h3>
-            <p>First 5,000 wallets get <strong>10x Free Mints</strong> (1,000 $MEGAS)</p>
+        <!-- Tab Buttons -->
+        <div class="tab-buttons">
+            <button class="tab-btn active">👤 Register Wallet</button>
+            <button class="tab-btn" style="cursor: not-allowed; opacity: 0.5;">🤖 Claim Rewards</button>
         </div>
 
-        <div class="form-container">
+        <!-- Progress Card -->
+        <div class="card">
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-label">Whitelist Progress</span>
+                    <span class="progress-count"><span id="currentCount">259</span> / 5,000</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 5.18%"></div>
+                </div>
+            </div>
+
+            <div class="reward-banner">
+                <h3>🎁 Early Bird Reward</h3>
+                <p>First 5,000 wallets get <strong>10x FREE MINTS</strong> (1,000 $MEGAS)</p>
+            </div>
+
+            <div class="instructions">
+                <div class="instructions-title">Read instructions and follow to join Megascriptions 📝</div>
+                <ol class="instruction-list">
+                    <li>Enter your wallet address below</li>
+                    <li>Submit your registration</li>
+                    <li>Receive confirmation & get 10x free mints</li>
+                </ol>
+            </div>
+
             <form id="whitelistForm">
                 <div class="form-group">
                     <label for="wallet">Wallet Address <span class="required">*</span></label>
@@ -540,70 +639,25 @@
             </form>
         </div>
 
-        <div class="footer">
-            <p>Created by <a href="https://x.com/megascriptions" target="_blank">@megascriptions</a></p>
-            <p style="margin-top: 10px;">Powered by MegaETH Mainnet</p>
+        <!-- Notify Section -->
+        <div class="notify-section">
+            <h4>🤖 Don't have a wallet yet? Get early access →</h4>
+            <div class="notify-form">
+                <input type="email" placeholder="your@email.com">
+                <button class="notify-btn">Notify me</button>
+            </div>
         </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Created by <a href="https://x.com/megascriptions" target="_blank" class="footer-link">@megascriptions</a></p>
+        <p style="margin-top: 10px; color: #333;">Powered by MegaETH Mainnet</p>
     </div>
 
     <script>
         // Google Apps Script URL
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwWiO0Co-adaDILZDDvrZ3s-UH7YQAHBMt3WlUlvB3IlibgBZmorjnYhA1dwtoB12jW/exec';
-
-        // Create stars animation
-        function createStars() {
-            const starsContainer = document.getElementById('stars');
-            for (let i = 0; i < 100; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.animationDelay = Math.random() * 3 + 's';
-                starsContainer.appendChild(star);
-            }
-        }
-
-        // Create lightning animation
-        function createLightning() {
-            const container = document.getElementById('lightningContainer');
-            const glow = document.getElementById('lightningGlow');
-            
-            const lightning = document.createElement('div');
-            lightning.className = 'lightning strike';
-            
-            // Random horizontal position
-            const position = Math.random() * 100;
-            lightning.style.left = position + '%';
-            
-            container.appendChild(lightning);
-            
-            // Flash effect
-            glow.classList.add('flash');
-            
-            // Remove lightning after animation
-            setTimeout(() => {
-                lightning.remove();
-                glow.classList.remove('flash');
-            }, 1500);
-        }
-
-        // Random lightning strikes
-        function randomLightning() {
-            createLightning();
-            // Random interval between 2-6 seconds
-            const nextStrike = Math.random() * 4000 + 2000;
-            setTimeout(randomLightning, nextStrike);
-        }
-
-        // Sometimes create multiple lightning bolts
-        function occasionalMultipleLightning() {
-            if (Math.random() > 0.7) {
-                createLightning();
-                setTimeout(createLightning, 100);
-            }
-            const nextMultiple = Math.random() * 10000 + 5000;
-            setTimeout(occasionalMultipleLightning, nextMultiple);
-        }
 
         // Fetch current registration count
         async function updateCount() {
@@ -611,7 +665,6 @@
                 const response = await fetch(SCRIPT_URL + '?t=' + new Date().getTime());
                 const data = await response.json();
                 const actualCount = data.count || 0;
-                // Add 259 to start count to make it more attractive
                 const count = actualCount + 259;
                 
                 document.getElementById('currentCount').textContent = count;
@@ -619,7 +672,6 @@
                 document.getElementById('progressFill').style.width = percentage + '%';
             } catch (error) {
                 console.error('Error fetching count:', error);
-                // Set initial count to 259 if fetch fails
                 document.getElementById('currentCount').textContent = '259';
                 document.getElementById('progressFill').style.width = '5.18%';
             }
@@ -647,23 +699,15 @@
             const twitter = document.getElementById('twitter').value.trim();
             const email = document.getElementById('email').value.trim();
 
-            // Validate wallet address
             if (!isValidWallet(wallet)) {
                 showMessage('Please enter a valid Ethereum wallet address (0x...)', 'error');
                 return;
             }
 
-            // Disable button and show loading
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<span class="loading"></span>Registering...';
 
             try {
-                // Use URLSearchParams for better compatibility
-                const formData = new URLSearchParams();
-                formData.append('wallet', wallet);
-                formData.append('twitter', twitter);
-                formData.append('email', email);
-
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     headers: {
@@ -706,14 +750,7 @@
         });
 
         // Initialize
-        createStars();
         updateCount();
-        
-        // Start lightning animations
-        setTimeout(randomLightning, 2000);
-        setTimeout(occasionalMultipleLightning, 5000);
-        
-        // Update count every 30 seconds
         setInterval(updateCount, 30000);
     </script>
 </body>
